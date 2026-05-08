@@ -71,6 +71,7 @@ import BaseChart from '../components/BaseChart.vue'
 import PanelCard from '../components/PanelCard.vue'
 import ScreenFilterBar from '../components/ScreenFilterBar.vue'
 import StatCard from '../components/StatCard.vue'
+import { registerChongqingMap } from '../utils/registerMap'
 import {
   getFlowHeatmap,
   getFlowHotel,
@@ -82,6 +83,8 @@ import {
   getRanges,
   getRegions
 } from '../api/dashboard'
+
+registerChongqingMap()
 
 const route = useRoute()
 const router = useRouter()
@@ -121,26 +124,53 @@ const profileOption = computed(() => ({
 const heatmapOption = computed(() => ({
   tooltip: {
     trigger: 'item',
-    formatter: ({ data }) => `${data.name}<br/>热度 ${data.heat}<br/>区县 ${data.region}<br/>拥挤等级 ${data.crowdLevel}`
+    formatter: (params) => {
+      const d = params.data || {}
+      if (d.heat !== undefined) {
+        return `${d.name}<br/>热度 ${d.heat}<br/>区县 ${d.region}<br/>拥挤等级 ${d.crowdLevel}`
+      }
+      return params.name
+    }
   },
-  grid: { left: 0, right: 0, top: 0, bottom: 0 },
-  xAxis: { type: 'value', min: 0, max: 100, show: false },
-  yAxis: { type: 'value', min: 0, max: 100, show: false },
+  geo: {
+    map: 'chongqing',
+    roam: true,
+    zoom: 1.1,
+    label: { show: true, color: '#9ec4e6', fontSize: 9 },
+    emphasis: {
+      label: { color: '#fff' },
+      itemStyle: { areaColor: '#1a4a7a' }
+    },
+    itemStyle: {
+      areaColor: '#0d2b4e',
+      borderColor: '#1e5a8a',
+      borderWidth: 1
+    }
+  },
   series: [
     {
-      type: 'scatter',
-      data: heatmap.value.map((item, index) => {
-        const points = [[25, 68], [48, 56], [57, 45], [77, 30], [36, 50], [68, 66]]
-        return { ...item, value: [...points[index], item.heat] }
-      }),
-      symbolSize: (value) => 18 + value[2] / 3,
+      type: 'effectScatter',
+      coordinateSystem: 'geo',
+      data: heatmap.value.map((item) => ({
+        ...item,
+        value: [item.lng || 106.55, item.lat || 29.56, item.heat]
+      })),
+      symbolSize: (value) => 14 + (value[2] || 0) / 5,
+      rippleEffect: { scale: 3, brushType: 'stroke' },
       label: {
         show: true,
-        formatter: ({ data }) => `${data.name}\n${data.heat}\n${data.crowdLevel}`,
-        color: '#e6f4ff'
+        formatter: ({ data }) => `${data.name}`,
+        color: '#e6f4ff',
+        fontSize: 11,
+        position: 'right'
       },
       itemStyle: {
-        color: ({ data }) => (data.name === focusScenic.value ? '#ffb85c' : '#2ec5ff'),
+        color: ({ data }) => {
+          if (data.name === focusScenic.value) return '#ffb85c'
+          if (data.crowdLevel === '红色拥挤') return '#ff4d4f'
+          if (data.crowdLevel === '橙色预警') return '#ff8c00'
+          return '#2ec5ff'
+        },
         shadowBlur: 18,
         shadowColor: 'rgba(46, 197, 255, 0.35)'
       }

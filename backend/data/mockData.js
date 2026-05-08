@@ -17,12 +17,12 @@ const dashboardOverview = [
 ]
 
 const dashboardMap = [
-  { name: '渝中区', heat: 98, resources: 86, tourists: 28.4, warnings: 3 },
-  { name: '南岸区', heat: 84, resources: 73, tourists: 18.1, warnings: 1 },
-  { name: '沙坪坝区', heat: 79, resources: 69, tourists: 15.2, warnings: 2 },
-  { name: '九龙坡区', heat: 72, resources: 65, tourists: 12.7, warnings: 0 },
-  { name: '江北区', heat: 91, resources: 71, tourists: 22.5, warnings: 1 },
-  { name: '武隆区', heat: 88, resources: 58, tourists: 17.6, warnings: 1 }
+  { name: '渝中区', heat: 98, resources: 86, tourists: 28.4, warnings: 3, lng: 106.569, lat: 29.553 },
+  { name: '南岸区', heat: 84, resources: 73, tourists: 18.1, warnings: 1, lng: 106.644, lat: 29.502 },
+  { name: '沙坪坝区', heat: 79, resources: 69, tourists: 15.2, warnings: 2, lng: 106.368, lat: 29.541 },
+  { name: '九龙坡区', heat: 72, resources: 65, tourists: 12.7, warnings: 0, lng: 106.511, lat: 29.502 },
+  { name: '江北区', heat: 91, resources: 71, tourists: 22.5, warnings: 1, lng: 106.574, lat: 29.606 },
+  { name: '武隆区', heat: 88, resources: 58, tourists: 17.6, warnings: 1, lng: 107.760, lat: 29.325 }
 ]
 
 const dashboardRealtimeTrend = {
@@ -284,12 +284,12 @@ const flowTrend = {
 }
 
 const flowHeatmap = [
-  { name: '洪崖洞', heat: 98, crowdLevel: '红色拥挤', region: '渝中区' },
-  { name: '磁器口', heat: 91, crowdLevel: '橙色预警', region: '沙坪坝区' },
-  { name: '解放碑', heat: 88, crowdLevel: '橙色预警', region: '渝中区' },
-  { name: '武隆天生三桥', heat: 84, crowdLevel: '橙色预警', region: '武隆区' },
-  { name: '长江索道', heat: 79, crowdLevel: '黄色关注', region: '渝中区' },
-  { name: '南山一棵树', heat: 74, crowdLevel: '黄色关注', region: '南岸区' }
+  { name: '洪崖洞', heat: 98, crowdLevel: '红色拥挤', region: '渝中区', lng: 106.578, lat: 29.562 },
+  { name: '磁器口', heat: 91, crowdLevel: '橙色预警', region: '沙坪坝区', lng: 106.447, lat: 29.579 },
+  { name: '解放碑', heat: 88, crowdLevel: '橙色预警', region: '渝中区', lng: 106.576, lat: 29.556 },
+  { name: '武隆天生三桥', heat: 84, crowdLevel: '橙色预警', region: '武隆区', lng: 107.794, lat: 29.347 },
+  { name: '长江索道', heat: 79, crowdLevel: '黄色关注', region: '渝中区', lng: 106.586, lat: 29.557 },
+  { name: '南山一棵树', heat: 74, crowdLevel: '黄色关注', region: '南岸区', lng: 106.618, lat: 29.521 }
 ]
 
 const flowProfile = [
@@ -362,8 +362,7 @@ const industryResources = [
     serviceRate: 89,
     sentiment: '好评 78% / 差评 9%',
     relatedComments: ['夜景体验突出', '排队压力较大'],
-    x: 48,
-    y: 58,
+    lng: 106.578, lat: 29.562,
     resources: 35
   },
   {
@@ -379,8 +378,7 @@ const industryResources = [
     serviceRate: 78,
     sentiment: '停车投诉偏高',
     relatedComments: ['停车紧张', '导向标识需加强'],
-    x: 42,
-    y: 50,
+    lng: 106.576, lat: 29.556,
     resources: 18
   },
   {
@@ -396,8 +394,7 @@ const industryResources = [
     serviceRate: 84,
     sentiment: '夜景房需求旺盛',
     relatedComments: ['房态紧张', '价格波动较大'],
-    x: 68,
-    y: 44,
+    lng: 106.601, lat: 29.537,
     resources: 28
   },
   {
@@ -413,8 +410,7 @@ const industryResources = [
     serviceRate: 81,
     sentiment: '夜景口碑稳定',
     relatedComments: ['停车指引需优化', '视野体验较好'],
-    x: 73,
-    y: 38,
+    lng: 106.618, lat: 29.521,
     resources: 24
   },
   {
@@ -430,8 +426,7 @@ const industryResources = [
     serviceRate: 82,
     sentiment: '排队差评上升',
     relatedComments: ['排队拥堵', '热门摊位导流不足'],
-    x: 36,
-    y: 42,
+    lng: 106.447, lat: 29.579,
     resources: 31
   },
   {
@@ -447,8 +442,7 @@ const industryResources = [
     serviceRate: 88,
     sentiment: '讲解体验较好',
     relatedComments: ['亲子客群多', '导览清晰'],
-    x: 29,
-    y: 36,
+    lng: 106.312, lat: 29.558,
     resources: 15
   },
   {
@@ -464,8 +458,7 @@ const industryResources = [
     serviceRate: 87,
     sentiment: '夜间活跃度高',
     relatedComments: ['夜间消费旺盛', '停车压力一般'],
-    x: 61,
-    y: 62,
+    lng: 106.574, lat: 29.588,
     resources: 33
   },
   {
@@ -481,8 +474,7 @@ const industryResources = [
     serviceRate: 90,
     sentiment: '口碑回升明显',
     relatedComments: ['登船秩序改善', '讲解体验提升'],
-    x: 58,
-    y: 54,
+    lng: 106.583, lat: 29.571,
     resources: 22
   },
   {
@@ -498,8 +490,7 @@ const industryResources = [
     serviceRate: 86,
     sentiment: '景观口碑较高',
     relatedComments: ['预约压力大', '接驳有待优化'],
-    x: 77,
-    y: 26,
+    lng: 107.794, lat: 29.347,
     resources: 26
   },
   {
@@ -515,8 +506,7 @@ const industryResources = [
     serviceRate: 89,
     sentiment: '咨询服务稳定',
     relatedComments: ['接驳指引清晰', '高峰排队可接受'],
-    x: 72,
-    y: 31,
+    lng: 107.756, lat: 29.330,
     resources: 17
   }
 ]

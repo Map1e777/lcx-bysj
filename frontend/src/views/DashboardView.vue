@@ -111,6 +111,7 @@ import BaseChart from '../components/BaseChart.vue'
 import PanelCard from '../components/PanelCard.vue'
 import ScreenFilterBar from '../components/ScreenFilterBar.vue'
 import StatCard from '../components/StatCard.vue'
+import { registerChongqingMap } from '../utils/registerMap'
 import {
   getDashboardKpi,
   getDashboardMap,
@@ -124,6 +125,8 @@ import {
   getWarnings
 } from '../api/dashboard'
 
+registerChongqingMap()
+
 const router = useRouter()
 const filters = ref({ range: 'today', region: 'all' })
 const regions = ref([])
@@ -136,67 +139,97 @@ const opinionSummary = ref({})
 const kpi = ref({})
 const ranks = ref({ hotScenic: [], growthRegions: [], complaintSpots: [] })
 
-const pointMap = {
-  渝中区: [48, 56],
-  南岸区: [68, 44],
-  沙坪坝区: [36, 38],
-  九龙坡区: [22, 30],
-  江北区: [61, 62],
-  武隆区: [77, 26]
-}
-
 const params = computed(() => ({
   range: filters.value.range,
   region: filters.value.region
 }))
 
-const mapOption = computed(() => ({
-  backgroundColor: 'transparent',
-  tooltip: {
-    trigger: 'item',
-    formatter: ({ data }) => `${data.name}<br/>热度 ${data.heat}<br/>游客规模 ${data.tourists}万<br/>资源 ${data.resources}`
-  },
-  grid: { left: 10, right: 10, top: 20, bottom: 10 },
-  xAxis: { type: 'value', min: 0, max: 100, show: false },
-  yAxis: { type: 'value', min: 0, max: 100, show: false },
-  graphic: [
-    {
-      type: 'rect',
-      shape: { x: 70, y: 20, width: 460, height: 260, r: 24 },
-      style: { fill: 'rgba(255,255,255,0.03)', stroke: 'rgba(46, 197, 255, 0.18)' }
-    }
-  ],
-  series: [
-    {
-      type: 'scatter',
-      data: mapData.value.map((item) => ({
-        ...item,
-        value: [...pointMap[item.name], item.heat]
-      })),
-      symbolSize: (value) => 20 + value[2] / 2.8,
-      label: {
-        show: true,
-        formatter: ({ data }) => `${data.name}\n${data.heat}`,
-        color: '#e6f4ff',
-        fontSize: 12
-      },
-      itemStyle: {
-        color: ({ data }) => (data.name === filters.value.region ? '#ffb85c' : '#2ec5ff'),
-        shadowBlur: 22,
-        shadowColor: 'rgba(46, 197, 255, 0.45)'
+const mapOption = computed(() => {
+  const regionHeatMap = {}
+  mapData.value.forEach((item) => { regionHeatMap[item.name] = item })
+
+  return {
+    backgroundColor: 'transparent',
+    tooltip: {
+      trigger: 'item',
+      formatter: (params) => {
+        const d = params.data || {}
+        if (d.heat !== undefined) {
+          return `${d.name}<br/>热度 ${d.heat}<br/>游客规模 ${d.tourists}万<br/>资源 ${d.resources}`
+        }
+        const info = regionHeatMap[params.name]
+        if (info) {
+          return `${info.name}<br/>热度 ${info.heat}<br/>游客规模 ${info.tourists}万<br/>资源 ${info.resources}`
+        }
+        return params.name
       }
     },
-    {
-      type: 'effectScatter',
-      data: mapData.value
-        .filter((item) => item.warnings > 0)
-        .map((item) => ({ ...item, value: [...pointMap[item.name], item.warnings] })),
-      rippleEffect: { scale: 4 },
-      symbolSize: 16,
-      itemStyle: { color: '#ffb85c' }
-    }
-  ]
-}))
+    geo: {
+      map: 'chongqing',
+      roam: true,
+      zoom: 1.1,
+      selectedMode: 'single',
+      label: {
+        show: true,
+        color: '#9ec4e6',
+        fontSize: 10
+      },
+      emphasis: {
+        label: { color: '#fff', fontSize: 12 },
+        itemStyle: { areaColor: '#1a4a7a' }
+      },
+      select: {
+        label: { color: '#fff' },
+        itemStyle: { areaColor: '#2a6cb0' }
+      },
+      itemStyle: {
+        areaColor: '#0d2b4e',
+        borderColor: '#1e5a8a',
+        borderWidth: 1
+      },
+      regions: mapData.value
+        .filter((item) => item.name === filters.value.region)
+        .map((item) => ({
+          name: item.name,
+          itemStyle: { areaColor: '#1a4a7a' },
+          label: { color: '#ffb85c' }
+        }))
+    },
+    series: [
+      {
+        type: 'scatter',
+        coordinateSystem: 'geo',
+        data: mapData.value.map((item) => ({
+          ...item,
+          value: [item.lng || 106.55, item.lat || 29.56, item.heat]
+        })),
+        symbolSize: (value) => 16 + (value[2] || 0) / 3,
+        label: {
+          show: true,
+          formatter: ({ data }) => `${data.heat}`,
+          color: '#e6f4ff',
+          fontSize: 11,
+          position: 'right'
+        },
+        itemStyle: {
+          color: ({ data }) => (data.name === filters.value.region ? '#ffb85c' : '#2ec5ff'),
+          shadowBlur: 18,
+          shadowColor: 'rgba(46, 197, 255, 0.45)'
+        }
+      },
+      {
+        type: 'effectScatter',
+        coordinateSystem: 'geo',
+        data: mapData.value
+          .filter((item) => item.warnings > 0)
+          .map((item) => ({ ...item, value: [item.lng || 106.55, item.lat || 29.56, item.warnings] })),
+        rippleEffect: { scale: 4 },
+        symbolSize: 14,
+        itemStyle: { color: '#ffb85c' }
+      }
+    ]
+  }
+})
 
 const realtimeOption = computed(() => ({
   tooltip: { trigger: 'axis' },
@@ -299,8 +332,9 @@ const loadData = async () => {
 }
 
 const handleRegionClick = (chartParams) => {
-  if (!chartParams?.data?.name) return
-  filters.value = { ...filters.value, region: chartParams.data.name }
+  const name = chartParams?.data?.name || chartParams?.name
+  if (!name) return
+  filters.value = { ...filters.value, region: name }
   loadData()
 }
 

@@ -77,6 +77,7 @@ import { useRoute, useRouter } from 'vue-router'
 import BaseChart from '../components/BaseChart.vue'
 import PanelCard from '../components/PanelCard.vue'
 import ScreenFilterBar from '../components/ScreenFilterBar.vue'
+import { registerChongqingMap } from '../utils/registerMap'
 import {
   getConfigDictionary,
   getIndustryCompare,
@@ -87,6 +88,8 @@ import {
   getRanges,
   getRegions
 } from '../api/dashboard'
+
+registerChongqingMap()
 
 const route = useRoute()
 const router = useRouter()
@@ -107,21 +110,41 @@ const params = computed(() => ({ range: filters.value.range, region: filters.val
 const mapOption = computed(() => ({
   tooltip: {
     trigger: 'item',
-    formatter: ({ data }) => `${data.name}<br/>${data.category} · ${data.region}<br/>等级 ${data.level}<br/>预约 ${data.reserveRate}`
+    formatter: (params) => {
+      const d = params.data || {}
+      if (d.category) {
+        return `${d.name}<br/>${d.category} · ${d.region}<br/>等级 ${d.level}<br/>预约 ${d.reserveRate}`
+      }
+      return params.name
+    }
   },
-  grid: { left: 0, right: 0, top: 0, bottom: 0 },
-  xAxis: { type: 'value', min: 0, max: 100, show: false },
-  yAxis: { type: 'value', min: 0, max: 100, show: false },
+  geo: {
+    map: 'chongqing',
+    roam: true,
+    zoom: 1.1,
+    label: { show: true, color: '#9ec4e6', fontSize: 9 },
+    emphasis: {
+      label: { color: '#fff' },
+      itemStyle: { areaColor: '#1a4a7a' }
+    },
+    itemStyle: {
+      areaColor: '#0d2b4e',
+      borderColor: '#1e5a8a',
+      borderWidth: 1
+    }
+  },
   series: [
     {
       type: 'scatter',
-      data: mapData.value.map((item) => ({ ...item, value: [item.x, item.y, item.resources] })),
-      symbolSize: (value) => 12 + value[2] / 4,
+      coordinateSystem: 'geo',
+      data: mapData.value.map((item) => ({ ...item, value: [item.lng || 106.55, item.lat || 29.55, item.resources] })),
+      symbolSize: (value) => 12 + (value[2] || 0) / 4,
       label: {
         show: true,
-        formatter: ({ data }) => `${data.name}\n${data.category}`,
+        formatter: ({ data }) => `${data.name}`,
         color: '#e6f4ff',
-        fontSize: 11
+        fontSize: 10,
+        position: 'right'
       },
       itemStyle: {
         color: ({ data }) => (data.id === selectedResource.value.id ? '#ffb85c' : '#2ec5ff'),

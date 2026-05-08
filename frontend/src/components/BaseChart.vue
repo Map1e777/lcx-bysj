@@ -25,6 +25,11 @@ const renderChart = () => {
   if (!chartInstance) {
     chartInstance = echarts.init(chartRef.value)
     chartInstance.on('click', handleClick)
+    chartInstance.on('geoselectchanged', (params) => {
+      const selected = params.allSelected?.[0]
+      const name = selected?.name?.[0]
+      if (name) emit('chart-click', { name, componentType: 'geo' })
+    })
   }
   if (!props.option || Object.keys(props.option).length === 0) {
     chartInstance.clear()
