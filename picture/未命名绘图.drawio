@@ -1,0 +1,61 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36" version="29.6.6">
+  <diagram name="第 1 页" id="LWuNllZQj0uhnhf8eKzo">
+    <mxGraphModel dx="1220" dy="939" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-15" edge="1" parent="1" source="ZEHbv5S3fwh8TpwGTuBw-1" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZEHbv5S3fwh8TpwGTuBw-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-16" edge="1" parent="1" source="ZEHbv5S3fwh8TpwGTuBw-1" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZEHbv5S3fwh8TpwGTuBw-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-17" edge="1" parent="1" source="ZEHbv5S3fwh8TpwGTuBw-1" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZEHbv5S3fwh8TpwGTuBw-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-18" edge="1" parent="1" source="ZEHbv5S3fwh8TpwGTuBw-1" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZEHbv5S3fwh8TpwGTuBw-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-19" edge="1" parent="1" source="ZEHbv5S3fwh8TpwGTuBw-1" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZEHbv5S3fwh8TpwGTuBw-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-20" edge="1" parent="1" source="ZEHbv5S3fwh8TpwGTuBw-1" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZEHbv5S3fwh8TpwGTuBw-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-21" edge="1" parent="1" source="ZEHbv5S3fwh8TpwGTuBw-1" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZEHbv5S3fwh8TpwGTuBw-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-22" edge="1" parent="1" source="ZEHbv5S3fwh8TpwGTuBw-1" style="edgeStyle=none;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZEHbv5S3fwh8TpwGTuBw-9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;" value="管理员" vertex="1">
+          <mxGeometry height="60" width="30" x="140" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="登录/注册" vertex="1">
+          <mxGeometry height="50" width="140" x="280" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="查看驾驶舱总览" vertex="1">
+          <mxGeometry height="50" width="140" x="280" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-4" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="查看文旅客流分析" vertex="1">
+          <mxGeometry height="50" width="140" x="280" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-5" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="查看文旅产业监测" vertex="1">
+          <mxGeometry height="50" width="140" x="280" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-6" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="查看文旅舆情分析" vertex="1">
+          <mxGeometry height="50" width="140" x="280" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="查看预警中心" vertex="1">
+          <mxGeometry height="50" width="140" x="280" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="处置预警事件" vertex="1">
+          <mxGeometry height="50" width="140" x="280" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="ZEHbv5S3fwh8TpwGTuBw-9" parent="1" style="ellipse;whiteSpace=wrap;html=1;" value="系统配置管理" vertex="1">
+          <mxGeometry height="50" width="140" x="280" y="630" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
