@@ -5,6 +5,7 @@
 <script setup>
 import * as echarts from 'echarts'
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import chartTheme from '../utils/chartTheme'
 
 const props = defineProps({
   option: { type: Object, required: true },
@@ -23,7 +24,7 @@ const handleClick = (params) => {
 const renderChart = () => {
   if (!chartRef.value) return
   if (!chartInstance) {
-    chartInstance = echarts.init(chartRef.value)
+    chartInstance = echarts.init(chartRef.value, chartTheme)
     chartInstance.on('click', handleClick)
     chartInstance.on('geoselectchanged', (params) => {
       const selected = params.allSelected?.[0]

@@ -84,22 +84,6 @@
         </div>
       </PanelCard>
 
-      <PanelCard class="span-12" title="专题联动入口" subtitle="带入当前区县和时间筛选进入对应页面">
-        <div class="link-grid">
-          <div class="link-card" @click="goModule('/flow')">
-            <strong>客流分析</strong>
-            <span>查看客流峰值、游客画像、住宿承载与热门线路。</span>
-          </div>
-          <div class="link-card" @click="goModule('/industry')">
-            <strong>产业监测</strong>
-            <span>查看资源一张图、运营状态和公共服务保障。</span>
-          </div>
-          <div class="link-card" @click="goModule('/opinion')">
-            <strong>舆情分析</strong>
-            <span>查看问题分类、典型评论、整改跟踪和简报结论。</span>
-          </div>
-        </div>
-      </PanelCard>
     </div>
   </div>
 </template>
@@ -117,7 +101,6 @@ import {
   getDashboardMap,
   getDashboardRanks,
   getDashboardRealtime,
-  getFlowHeatmap,
   getOverview,
   getOpinionSummary,
   getRanges,
@@ -171,28 +154,28 @@ const mapOption = computed(() => {
       selectedMode: 'single',
       label: {
         show: true,
-        color: '#9ec4e6',
+        color: '#7a8ea0',
         fontSize: 10
       },
       emphasis: {
         label: { color: '#fff', fontSize: 12 },
-        itemStyle: { areaColor: '#1a4a7a' }
+        itemStyle: { areaColor: '#b8d4ec' }
       },
       select: {
         label: { color: '#fff' },
-        itemStyle: { areaColor: '#2a6cb0' }
+        itemStyle: { areaColor: '#a3c9e8' }
       },
       itemStyle: {
-        areaColor: '#0d2b4e',
-        borderColor: '#1e5a8a',
+        areaColor: '#dce3ea',
+        borderColor: '#b8c4cf',
         borderWidth: 1
       },
       regions: mapData.value
         .filter((item) => item.name === filters.value.region)
         .map((item) => ({
           name: item.name,
-          itemStyle: { areaColor: '#1a4a7a' },
-          label: { color: '#ffb85c' }
+          itemStyle: { areaColor: '#b8d4ec' },
+          label: { color: '#e8864a' }
         }))
     },
     series: [
@@ -207,14 +190,14 @@ const mapOption = computed(() => {
         label: {
           show: true,
           formatter: ({ data }) => `${data.heat}`,
-          color: '#e6f4ff',
+          color: '#2c3e50',
           fontSize: 11,
           position: 'right'
         },
         itemStyle: {
-          color: ({ data }) => (data.name === filters.value.region ? '#ffb85c' : '#2ec5ff'),
+          color: ({ data }) => (data.name === filters.value.region ? '#e8864a' : '#4a90d9'),
           shadowBlur: 18,
-          shadowColor: 'rgba(46, 197, 255, 0.45)'
+          shadowColor: 'rgba(74, 144, 217, 0.35)'
         }
       },
       {
@@ -225,7 +208,7 @@ const mapOption = computed(() => {
           .map((item) => ({ ...item, value: [item.lng || 106.55, item.lat || 29.56, item.warnings] })),
         rippleEffect: { scale: 4 },
         symbolSize: 14,
-        itemStyle: { color: '#ffb85c' }
+        itemStyle: { color: '#e8864a' }
       }
     ]
   }
@@ -233,18 +216,18 @@ const mapOption = computed(() => {
 
 const realtimeOption = computed(() => ({
   tooltip: { trigger: 'axis' },
-  legend: { textStyle: { color: '#9ec4e6' } },
+  legend: { textStyle: { color: '#7a8ea0' } },
   grid: { left: 24, right: 20, top: 24, bottom: 20 },
-  xAxis: { type: 'category', data: realtimeSeries.value.map((item) => item.time), axisLabel: { color: '#9ec4e6' } },
+  xAxis: { type: 'category', data: realtimeSeries.value.map((item) => item.time), axisLabel: { color: '#7a8ea0' } },
   yAxis: [
     {
       type: 'value',
-      axisLabel: { color: '#9ec4e6' },
-      splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } }
+      axisLabel: { color: '#7a8ea0' },
+      splitLine: { lineStyle: { color: '#eef2f6' } }
     },
     {
       type: 'value',
-      axisLabel: { color: '#9ec4e6', formatter: '{value}%' }
+      axisLabel: { color: '#7a8ea0', formatter: '{value}%' }
     }
   ],
   series: [
@@ -253,8 +236,8 @@ const realtimeOption = computed(() => ({
       type: 'line',
       smooth: true,
       data: realtimeSeries.value.map((item) => item.flow),
-      lineStyle: { color: '#2ec5ff', width: 3 },
-      areaStyle: { color: 'rgba(46, 197, 255, 0.18)' }
+      lineStyle: { color: '#4a90d9', width: 3 },
+      areaStyle: { color: 'rgba(74, 144, 217, 0.15)' }
     },
     {
       name: '预约率',
@@ -262,20 +245,20 @@ const realtimeOption = computed(() => ({
       smooth: true,
       yAxisIndex: 1,
       data: realtimeSeries.value.map((item) => item.booking),
-      lineStyle: { color: '#ffb85c', width: 2 }
+      lineStyle: { color: '#e8864a', width: 2 }
     },
     {
       name: '舆情波动',
       type: 'bar',
       data: realtimeSeries.value.map((item) => item.opinion),
-      itemStyle: { color: '#ff6f72', borderRadius: [6, 6, 0, 0] }
+      itemStyle: { color: '#e05555', borderRadius: [6, 6, 0, 0] }
     }
   ]
 }))
 
 const opinionOption = computed(() => ({
   tooltip: { trigger: 'item' },
-  legend: { bottom: 0, textStyle: { color: '#9ec4e6' } },
+  legend: { bottom: 0, textStyle: { color: '#7a8ea0' } },
   series: [
     {
       type: 'pie',
@@ -285,8 +268,8 @@ const opinionOption = computed(() => ({
         { name: '中评', value: opinionSummary.value.neutral || 0 },
         { name: '差评', value: opinionSummary.value.negative || 0 }
       ],
-      label: { color: '#d9ecff' },
-      itemStyle: { borderColor: '#071a30', borderWidth: 4 }
+      label: { color: '#2c3e50' },
+      itemStyle: { borderColor: '#e8eef5', borderWidth: 4 }
     }
   ]
 }))
@@ -336,10 +319,6 @@ const handleRegionClick = (chartParams) => {
   if (!name) return
   filters.value = { ...filters.value, region: name }
   loadData()
-}
-
-const goModule = (path) => {
-  router.push({ path, query: { region: filters.value.region, range: filters.value.range } })
 }
 
 const goFlowByScenic = (item) => {

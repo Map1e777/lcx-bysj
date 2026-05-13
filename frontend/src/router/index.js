@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import AppLayout from '../layouts/AppLayout.vue'
+import LoginView from '../views/LoginView.vue'
 import DashboardView from '../views/DashboardView.vue'
 import FlowView from '../views/FlowView.vue'
 import IndustryView from '../views/IndustryView.vue'
@@ -8,6 +9,12 @@ import WarningView from '../views/WarningView.vue'
 import ConfigView from '../views/ConfigView.vue'
 
 const routes = [
+  {
+    path: '/login',
+    name: 'login',
+    component: LoginView,
+    meta: { title: '登录', public: true }
+  },
   {
     path: '/',
     component: AppLayout,
@@ -56,6 +63,19 @@ const routes = [
 const router = createRouter({
   history: createWebHistory(),
   routes
+})
+
+router.beforeEach((to, from, next) => {
+  if (to.meta.public) {
+    next()
+    return
+  }
+  const token = localStorage.getItem('token')
+  if (!token) {
+    next('/login')
+  } else {
+    next()
+  }
 })
 
 export default router

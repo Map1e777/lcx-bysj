@@ -104,21 +104,21 @@ const params = computed(() => ({ range: filters.value.range, region: filters.val
 
 const trendOption = computed(() => ({
   tooltip: { trigger: 'axis' },
-  legend: { textStyle: { color: '#9ec4e6' } },
+  legend: { textStyle: { color: '#7a8ea0' } },
   grid: { left: 24, right: 20, top: 20, bottom: 20 },
-  xAxis: { type: 'category', data: trend.value.map((item) => item.time), axisLabel: { color: '#9ec4e6' } },
-  yAxis: { type: 'value', axisLabel: { color: '#9ec4e6' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+  xAxis: { type: 'category', data: trend.value.map((item) => item.time), axisLabel: { color: '#7a8ea0' } },
+  yAxis: { type: 'value', axisLabel: { color: '#7a8ea0' }, splitLine: { lineStyle: { color: '#eef2f6' } } },
   series: [
-    { name: '当前客流', type: 'line', data: trend.value.map((item) => item.value), smooth: true, areaStyle: { color: 'rgba(46, 197, 255, 0.18)' }, lineStyle: { color: '#2ec5ff', width: 3 } },
-    { name: '同比参考', type: 'line', data: trend.value.map((item) => item.yoy), smooth: true, lineStyle: { color: '#ffb85c', width: 2, type: 'dashed' } }
+    { name: '当前客流', type: 'line', data: trend.value.map((item) => item.value), smooth: true, areaStyle: { color: 'rgba(74, 144, 217, 0.15)' }, lineStyle: { color: '#4a90d9', width: 3 } },
+    { name: '同比参考', type: 'line', data: trend.value.map((item) => item.yoy), smooth: true, lineStyle: { color: '#e8864a', width: 2, type: 'dashed' } }
   ]
 }))
 
 const profileOption = computed(() => ({
   tooltip: { trigger: 'item' },
-  xAxis: { type: 'category', data: profile.value.map((item) => item.name), axisLabel: { color: '#9ec4e6' } },
-  yAxis: { type: 'value', axisLabel: { color: '#9ec4e6' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
-  series: [{ type: 'bar', data: profile.value.map((item) => item.value), itemStyle: { color: '#ffb85c', borderRadius: [8, 8, 0, 0] } }]
+  xAxis: { type: 'category', data: profile.value.map((item) => item.name), axisLabel: { color: '#7a8ea0' } },
+  yAxis: { type: 'value', axisLabel: { color: '#7a8ea0' }, splitLine: { lineStyle: { color: '#eef2f6' } } },
+  series: [{ type: 'bar', data: profile.value.map((item) => item.value), itemStyle: { color: '#e8864a', borderRadius: [8, 8, 0, 0] } }]
 }))
 
 const heatmapOption = computed(() => ({
@@ -136,14 +136,14 @@ const heatmapOption = computed(() => ({
     map: 'chongqing',
     roam: true,
     zoom: 1.1,
-    label: { show: true, color: '#9ec4e6', fontSize: 9 },
+    label: { show: true, color: '#7a8ea0', fontSize: 9 },
     emphasis: {
       label: { color: '#fff' },
       itemStyle: { areaColor: '#1a4a7a' }
     },
     itemStyle: {
-      areaColor: '#0d2b4e',
-      borderColor: '#1e5a8a',
+      areaColor: '#dce3ea',
+      borderColor: '#b8c4cf',
       borderWidth: 1
     }
   },
@@ -160,19 +160,19 @@ const heatmapOption = computed(() => ({
       label: {
         show: true,
         formatter: ({ data }) => `${data.name}`,
-        color: '#e6f4ff',
+        color: '#2c3e50',
         fontSize: 11,
         position: 'right'
       },
       itemStyle: {
         color: ({ data }) => {
-          if (data.name === focusScenic.value) return '#ffb85c'
-          if (data.crowdLevel === '红色拥挤') return '#ff4d4f'
-          if (data.crowdLevel === '橙色预警') return '#ff8c00'
-          return '#2ec5ff'
+          if (data.name === focusScenic.value) return '#e8864a'
+          if (data.crowdLevel === '红色拥挤') return '#e05555'
+          if (data.crowdLevel === '橙色预警') return '#d4952b'
+          return '#4a90d9'
         },
         shadowBlur: 18,
-        shadowColor: 'rgba(46, 197, 255, 0.35)'
+        shadowColor: 'rgba(74, 144, 217, 0.25)'
       }
     }
   ]
@@ -180,38 +180,38 @@ const heatmapOption = computed(() => ({
 
 const ageOption = computed(() => ({
   tooltip: { trigger: 'item' },
-  series: [{ type: 'pie', radius: ['42%', '68%'], data: portrait.value.age, label: { color: '#d9ecff' } }]
+  series: [{ type: 'pie', radius: ['42%', '68%'], data: portrait.value.age, label: { color: '#2c3e50' } }]
 }))
 
 const preferenceOption = computed(() => ({
   tooltip: { trigger: 'axis' },
   grid: { left: 24, right: 20, top: 20, bottom: 20 },
-  xAxis: { type: 'value', axisLabel: { color: '#9ec4e6' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
-  yAxis: { type: 'category', data: portrait.value.preference.map((item) => item.name), axisLabel: { color: '#9ec4e6' } },
-  series: [{ type: 'bar', data: portrait.value.preference.map((item) => item.value), itemStyle: { color: '#25c685', borderRadius: [0, 8, 8, 0] } }]
+  xAxis: { type: 'value', axisLabel: { color: '#7a8ea0' }, splitLine: { lineStyle: { color: '#eef2f6' } } },
+  yAxis: { type: 'category', data: portrait.value.preference.map((item) => item.name), axisLabel: { color: '#7a8ea0' } },
+  series: [{ type: 'bar', data: portrait.value.preference.map((item) => item.value), itemStyle: { color: '#3db87a', borderRadius: [0, 8, 8, 0] } }]
 }))
 
 const stayOption = computed(() => ({
   tooltip: { trigger: 'axis' },
-  xAxis: { type: 'category', data: portrait.value.stay.map((item) => item.name), axisLabel: { color: '#9ec4e6' } },
-  yAxis: { type: 'value', axisLabel: { color: '#9ec4e6' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
-  series: [{ type: 'bar', data: portrait.value.stay.map((item) => item.value), itemStyle: { color: '#7a9cff', borderRadius: [8, 8, 0, 0] } }]
+  xAxis: { type: 'category', data: portrait.value.stay.map((item) => item.name), axisLabel: { color: '#7a8ea0' } },
+  yAxis: { type: 'value', axisLabel: { color: '#7a8ea0' }, splitLine: { lineStyle: { color: '#eef2f6' } } },
+  series: [{ type: 'bar', data: portrait.value.stay.map((item) => item.value), itemStyle: { color: '#7b68ee', borderRadius: [8, 8, 0, 0] } }]
 }))
 
 const routeOption = computed(() => ({
   tooltip: { trigger: 'axis' },
   grid: { left: 24, right: 20, top: 20, bottom: 24 },
-  xAxis: { type: 'category', data: routes.value.map((item) => item.name), axisLabel: { color: '#9ec4e6', interval: 0, rotate: 10 } },
-  yAxis: { type: 'value', axisLabel: { color: '#9ec4e6' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+  xAxis: { type: 'category', data: routes.value.map((item) => item.name), axisLabel: { color: '#7a8ea0', interval: 0, rotate: 10 } },
+  yAxis: { type: 'value', axisLabel: { color: '#7a8ea0' }, splitLine: { lineStyle: { color: '#eef2f6' } } },
   series: [
     {
       type: 'bar',
       data: routes.value.map((item) => item.transfer || 0),
-      itemStyle: { color: '#25c685', borderRadius: [8, 8, 0, 0] },
+      itemStyle: { color: '#3db87a', borderRadius: [8, 8, 0, 0] },
       label: {
         show: true,
         position: 'top',
-        color: '#d9ecff',
+        color: '#2c3e50',
         formatter: ({ dataIndex }) => routes.value[dataIndex]?.score || ''
       }
     }

@@ -122,14 +122,14 @@ const mapOption = computed(() => ({
     map: 'chongqing',
     roam: true,
     zoom: 1.1,
-    label: { show: true, color: '#9ec4e6', fontSize: 9 },
+    label: { show: true, color: '#7a8ea0', fontSize: 9 },
     emphasis: {
       label: { color: '#fff' },
-      itemStyle: { areaColor: '#1a4a7a' }
+      itemStyle: { areaColor: '#b8d4ec' }
     },
     itemStyle: {
-      areaColor: '#0d2b4e',
-      borderColor: '#1e5a8a',
+      areaColor: '#dce3ea',
+      borderColor: '#b8c4cf',
       borderWidth: 1
     }
   },
@@ -142,14 +142,14 @@ const mapOption = computed(() => ({
       label: {
         show: true,
         formatter: ({ data }) => `${data.name}`,
-        color: '#e6f4ff',
+        color: '#2c3e50',
         fontSize: 10,
         position: 'right'
       },
       itemStyle: {
-        color: ({ data }) => (data.id === selectedResource.value.id ? '#ffb85c' : '#2ec5ff'),
+        color: ({ data }) => (data.id === selectedResource.value.id ? '#e8864a' : '#4a90d9'),
         shadowBlur: 18,
-        shadowColor: 'rgba(46, 197, 255, 0.35)'
+        shadowColor: 'rgba(74, 144, 217, 0.25)'
       }
     }
   ]
@@ -157,7 +157,7 @@ const mapOption = computed(() => ({
 
 const summaryOption = computed(() => ({
   tooltip: { trigger: 'item' },
-  series: [{ type: 'pie', radius: ['36%', '68%'], data: summaryData.value.map((item) => ({ name: item.name, value: item.value })), label: { color: '#d9ecff' } }]
+  series: [{ type: 'pie', radius: ['36%', '68%'], data: summaryData.value.map((item) => ({ name: item.name, value: item.value })), label: { color: '#2c3e50' } }]
 }))
 
 const serviceOption = computed(() => {
@@ -165,14 +165,14 @@ const serviceOption = computed(() => {
   return {
     radar: {
       indicator: serviceData.value.map((item) => ({ name: item.name, max: 100 })),
-      axisName: { color: '#9ec4e6' }
+      axisName: { color: '#7a8ea0' }
     },
     series: [{
       type: 'radar',
       data: [{
         value: serviceData.value.map((item) => item.score),
-        areaStyle: { color: 'rgba(46, 197, 255, 0.2)' },
-        lineStyle: { color: '#2ec5ff' }
+        areaStyle: { color: 'rgba(74, 144, 217, 0.15)' },
+        lineStyle: { color: '#4a90d9' }
       }]
     }]
   }
@@ -180,14 +180,14 @@ const serviceOption = computed(() => {
 
 const compareOption = computed(() => ({
   tooltip: { trigger: 'axis' },
-  legend: { textStyle: { color: '#9ec4e6' } },
+  legend: { textStyle: { color: '#7a8ea0' } },
   grid: { left: 24, right: 20, top: 24, bottom: 20 },
-  xAxis: { type: 'category', data: compareData.value.map((item) => item.region), axisLabel: { color: '#9ec4e6' } },
-  yAxis: { type: 'value', axisLabel: { color: '#9ec4e6' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+  xAxis: { type: 'category', data: compareData.value.map((item) => item.region), axisLabel: { color: '#7a8ea0' } },
+  yAxis: { type: 'value', axisLabel: { color: '#7a8ea0' }, splitLine: { lineStyle: { color: '#eef2f6' } } },
   series: [
-    { name: '资源密度', type: 'bar', data: compareData.value.map((item) => item.resourceDensity), itemStyle: { color: '#2ec5ff', borderRadius: [8, 8, 0, 0] } },
-    { name: '服务覆盖率', type: 'line', smooth: true, data: compareData.value.map((item) => item.serviceCoverage), lineStyle: { color: '#25c685', width: 3 } },
-    { name: '均衡度', type: 'line', smooth: true, data: compareData.value.map((item) => item.balanceScore), lineStyle: { color: '#ffb85c', width: 3 } }
+    { name: '资源密度', type: 'bar', data: compareData.value.map((item) => item.resourceDensity), itemStyle: { color: '#4a90d9', borderRadius: [8, 8, 0, 0] } },
+    { name: '服务覆盖率', type: 'line', smooth: true, data: compareData.value.map((item) => item.serviceCoverage), lineStyle: { color: '#3db87a', width: 3 } },
+    { name: '均衡度', type: 'line', smooth: true, data: compareData.value.map((item) => item.balanceScore), lineStyle: { color: '#e8864a', width: 3 } }
   ]
 }))
 

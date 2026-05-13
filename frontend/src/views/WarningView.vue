@@ -132,13 +132,13 @@ const replayOption = computed(() => {
 
   return {
     tooltip: { trigger: 'axis' },
-    legend: { textStyle: { color: '#9ec4e6' } },
+    legend: { textStyle: { color: '#7a8ea0' } },
     grid: { left: 24, right: 20, top: 20, bottom: 20 },
-    xAxis: { type: 'category', data: labels, axisLabel: { color: '#9ec4e6' } },
-    yAxis: { type: 'value', axisLabel: { color: '#9ec4e6' }, splitLine: { lineStyle: { color: 'rgba(255,255,255,0.08)' } } },
+    xAxis: { type: 'category', data: labels, axisLabel: { color: '#7a8ea0' } },
+    yAxis: { type: 'value', axisLabel: { color: '#7a8ea0' }, splitLine: { lineStyle: { color: '#eef2f6' } } },
     series: [
-      { name: '处置前', type: 'bar', data: before.map((item) => parseMetric(item.value)), itemStyle: { color: '#ff6f72', borderRadius: [8, 8, 0, 0] } },
-      { name: '处置后', type: 'bar', data: after.map((item) => parseMetric(item.value)), itemStyle: { color: '#25c685', borderRadius: [8, 8, 0, 0] } }
+      { name: '处置前', type: 'bar', data: before.map((item) => parseMetric(item.value)), itemStyle: { color: '#e05555', borderRadius: [8, 8, 0, 0] } },
+      { name: '处置后', type: 'bar', data: after.map((item) => parseMetric(item.value)), itemStyle: { color: '#3db87a', borderRadius: [8, 8, 0, 0] } }
     ]
   }
 })

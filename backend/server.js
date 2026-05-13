@@ -1,6 +1,8 @@
 const express = require('express')
 const cors = require('cors')
 const routes = require('./routes')
+const authRoutes = require('./routes/auth')
+const { authMiddleware } = require('./middleware/auth')
 const { app: appConfig } = require('./config')
 const { testConnection } = require('./db/pool')
 
@@ -15,7 +17,8 @@ server.get('/health', (req, res) => {
   res.json({ ok: true, dataSource: appConfig.dataSource, timestamp: Date.now() })
 })
 
-server.use('/api', routes)
+server.use('/api/auth', authRoutes)
+server.use('/api', authMiddleware, routes)
 
 server.use((error, req, res, next) => {
   console.error(error)
