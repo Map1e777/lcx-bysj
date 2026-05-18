@@ -1,0 +1,233 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+
+class HttpClient {
+  -baseURL: String
+  -timeout: number
+  +get(url, config): Promise
+  +post(url, data): Promise
+  +put(url, data): Promise
+  +withParams(params): Object
+}
+
+class DashboardAPI {
+  +getRegions(): Promise
+  +getRanges(): Promise
+  +getOverview(params): Promise
+  +getDashboardMap(params): Promise
+  +getDashboardRealtime(params): Promise
+  +getDashboardRanks(params): Promise
+  +getWarnings(params): Promise
+  +getDashboardKpi(params): Promise
+  +getFlowSummary(params): Promise
+  +getFlowTrend(params): Promise
+  +getFlowHeatmap(params): Promise
+  +getFlowProfile(params): Promise
+  +getFlowPortrait(params): Promise
+  +getFlowHotel(params): Promise
+  +getFlowRoute(params): Promise
+  +getIndustrySummary(params): Promise
+  +getIndustryMap(params): Promise
+  +getIndustryStatus(params): Promise
+  +getIndustryService(params): Promise
+  +getIndustryCompare(params): Promise
+  +getOpinionSummary(params): Promise
+  +getOpinionTrend(params): Promise
+  +getOpinionCategory(params): Promise
+  +getOpinionWordcloud(params): Promise
+  +getOpinionComments(params): Promise
+  +getOpinionIssueRegions(params): Promise
+  +getOpinionReport(params): Promise
+  +getOpinionRectification(params): Promise
+  +getWarningList(params): Promise
+  +getWarningSummary(params): Promise
+  +getWarningDetail(id): Promise
+  +handleWarning(id, payload): Promise
+  +getWarningReplay(id): Promise
+  +getWarningLogs(id): Promise
+  +getConfigThresholds(): Promise
+  +updateConfigThresholds(items): Promise
+  +updateConfigRanges(items): Promise
+  +getConfigDictionary(): Promise
+  +updateConfigDictionary(payload): Promise
+  +refreshMockData(): Promise
+}
+
+class AuthAPI {
+  +login(data): Promise
+  +register(data): Promise
+  +getProfile(): Promise
+}
+
+class VueRouter {
+  -routes: List<RouteConfig>
+  +beforeEach(guard)
+}
+
+class AppLayout {
+}
+
+class LoginView {
+  -form: Object
+  -loading: Boolean
+  +handleLogin()
+  +handleRegister()
+}
+
+class DashboardView {
+  -region: String
+  -range: String
+  -regions: List
+  -ranges: List
+  -overview: List
+  -mapData: List
+  -warnings: List
+  -realtime: List
+  -ranks: Object
+  -kpi: Object
+  -opinionSummary: Object
+  +loadMeta()
+  +loadData()
+}
+
+class FlowView {
+  -region: String
+  -range: String
+  -flowSummary: List
+  -flowTrend: List
+  -flowHeatmap: List
+  -flowPortrait: Object
+  -flowHotel: List
+  -flowRoute: List
+  +loadMeta()
+  +loadData()
+}
+
+class IndustryView {
+  -region: String
+  -type: String
+  -industrySummary: List
+  -industryMap: List
+  -industryStatus: List
+  -industryService: List
+  -industryCompare: List
+  +loadMeta()
+  +loadData()
+}
+
+class OpinionView {
+  -region: String
+  -issueFilter: String
+  -opinionSummary: Object
+  -opinionTrend: List
+  -comments: List
+  -rectification: List
+  +loadMeta()
+  +loadData()
+  +handleCategoryClick(issue)
+}
+
+class WarningView {
+  -filters: Object
+  -warningList: List
+  -selectedId: String
+  -detail: Object
+  -logs: List
+  -replay: Object
+  +loadList()
+  +loadDetail(id)
+  +handleWarning(id, payload)
+}
+
+class ConfigView {
+  -thresholds: List
+  -dictionary: Object
+  -ranges: List
+  +loadData()
+  +saveThresholds()
+  +saveDictionary()
+  +refreshMockData()
+}
+
+class BaseChart {
+  +option: Object
+  +height: String
+  -chart: ECharts
+  +initChart()
+  +updateChart()
+  +resize()
+}
+
+class StatCard {
+  +label: String
+  +value: String
+  +trend: String
+  +tip: String
+  +type: String
+}
+
+class PanelCard {
+  +title: String
+}
+
+class ScreenFilterBar {
+  +regions: List
+  +ranges: List
+  +region: String
+  +range: String
+  +onChange(region, range)
+}
+
+class WordCloudList {
+  +words: List
+  +limit: number
+}
+
+class RegisterMap {
+  +registerChongqingMap()
+}
+
+class ChartTheme {
+  +darkTheme: Object
+  +registerTheme()
+}
+
+DashboardAPI --> HttpClient
+AuthAPI --> HttpClient
+VueRouter --> LoginView
+VueRouter --> AppLayout
+AppLayout *-- DashboardView
+AppLayout *-- FlowView
+AppLayout *-- IndustryView
+AppLayout *-- OpinionView
+AppLayout *-- WarningView
+AppLayout *-- ConfigView
+LoginView --> AuthAPI
+DashboardView --> DashboardAPI
+FlowView --> DashboardAPI
+IndustryView --> DashboardAPI
+OpinionView --> DashboardAPI
+WarningView --> DashboardAPI
+ConfigView --> DashboardAPI
+DashboardView *-- BaseChart
+DashboardView *-- StatCard
+DashboardView *-- PanelCard
+DashboardView *-- ScreenFilterBar
+FlowView *-- BaseChart
+FlowView *-- PanelCard
+FlowView *-- ScreenFilterBar
+IndustryView *-- BaseChart
+IndustryView *-- PanelCard
+IndustryView *-- ScreenFilterBar
+OpinionView *-- BaseChart
+OpinionView *-- PanelCard
+OpinionView *-- ScreenFilterBar
+OpinionView *-- WordCloudList
+WarningView *-- PanelCard
+WarningView *-- ScreenFilterBar
+ConfigView *-- PanelCard
+DashboardView --> RegisterMap
+DashboardView --> ChartTheme
+@enduml

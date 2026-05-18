@@ -852,253 +852,271 @@ sequenceDiagram
 
 ## ER图（数据库表关系图）
 
+> 陈氏（Chen）符号：**方框** = 实体，**圆圈** = 属性，**菱形** = 关系，边上数字为基数
+>
+> 无外键的独立表（系统用户、数据字典、驾驶舱概览、客流汇总、产业汇总、舆情汇总等统计/配置表）不参与关系连线。
+
 ```mermaid
-erDiagram
-    sys_user {
-        int id PK
-        varchar username UK
-        varchar password
-        varchar role
-        timestamp created_at
-    }
+graph TB
+    %% ===== 核心实体（方框）=====
+    E_regions[区县]
+    E_dash_map[驾驶舱地图]
+    E_warnings[预警事件]
+    E_logs[预警处置日志]
+    E_replay_m[复盘指标]
+    E_replay_s[复盘摘要]
+    E_config[预警阈值配置]
+    E_flow_heat[景区热力图]
+    E_flow_hotel[住宿承载]
+    E_flow_trend[客流趋势]
+    E_flow_route[游览线路]
+    E_ind_map[产业资源地图]
+    E_ind_status[产业资源状态]
+    E_opinion[用户评论]
+    E_rectify[整改追踪]
 
-    regions {
-        int id PK
-        varchar name UK
-        int sort_order
-    }
+    %% ===== 关系菱形（菱形）=====
+    R1{包含地图}
+    R2{关联预警}
+    R3{热力分布}
+    R4{住宿分布}
+    R5{客流趋势}
+    R6{游览线路}
+    R7{资源分布}
+    R8{资源状态}
+    R9{用户评论}
+    R10{整改追踪}
+    R11{处置日志}
+    R12{复盘指标}
+    R13{复盘摘要}
+    R14{阈值触发}
 
-    dashboard_overview {
-        int id PK
-        varchar label
-        varchar value
-        varchar trend
-        varchar tip
-        varchar type
-        int sort_order
-    }
+    %% ===== 区县属性（圆圈）=====
+    rId((编号))
+    rName((区县名称))
+    rSort((排序))
 
-    dashboard_map {
-        int id PK
-        varchar region_name FK
-        int heat
-        int resources
-        decimal tourists
-        int warnings
-    }
+    %% ===== 预警事件属性 =====
+    wId((预警编号))
+    wTitle((标题))
+    wLevel((等级))
+    wType((类型))
+    wStatus((处置状态))
+    wTime((触发时间))
+    wSource((数据来源))
+    wTarget((影响对象))
 
-    warnings {
-        varchar id PK
-        varchar title
-        varchar region_name FK
-        varchar level
-        varchar type
-        varchar time
-        varchar status
-        varchar source
-        varchar target
-        text suggestion
-        text impact
-    }
+    %% ===== 预警处置日志属性 =====
+    lId((编号))
+    lTime((操作时间))
+    lAction((操作动作))
+    lOp((操作人))
+    lNote((备注))
 
-    warning_handle_logs {
-        int id PK
-        varchar warning_id FK
-        varchar time
-        varchar action
-        varchar operator
-        varchar note
-    }
+    %% ===== 预警阈值配置属性 =====
+    cId((编号))
+    cKey((阈值键名))
+    cVal((阈值))
+    cLabel((显示名称))
+    cUnit((单位))
+    cDesc((描述))
 
-    warning_replay_metrics {
-        int id PK
-        varchar warning_id FK
-        varchar phase
-        varchar metric_label
-        varchar metric_value
-    }
+    %% ===== 用户评论属性 =====
+    oId((评论编号))
+    oScenic((景区名称))
+    oScore((评分))
+    oSent((情感倾向))
+    oContent((评论内容))
+    oTime((评论时间))
 
-    warning_replay_summary {
-        int id PK
-        varchar warning_id FK
-        varchar conclusion
-    }
+    %% ===== 住宿承载属性 =====
+    hId((编号))
+    hArea((区域名称))
+    hCounty((所属区县))
+    hOcc((入住率))
+    hCap((承载量))
 
-    config_thresholds {
-        int id PK
-        varchar threshold_key UK
-        varchar label
-        int value
-        varchar unit
-        varchar description
-    }
+    %% ===== 驾驶舱地图属性 =====
+    dmId((编号))
+    dmHeat((热度指数))
+    dmResources((资源总数))
+    dmTourists((游客量))
+    dmWarnings((预警数))
 
-    config_dictionary {
-        int id PK
-        varchar dict_type
-        varchar dict_value
-        int sort_order
-    }
+    %% ===== 景区热力图属性 =====
+    fhId((编号))
+    fhScenic((景区名称))
+    fhHeat((热度值))
 
-    flow_summary {
-        int id PK
-        varchar label
-        varchar value
-        varchar trend
-        varchar tip
-        varchar type
-    }
+    %% ===== 客流趋势属性 =====
+    ftId((编号))
+    ftTimeSlot((时间段))
+    ftValue((客流量))
 
-    flow_trend {
-        int id PK
-        varchar region_name FK
-        varchar time_slot
-        int value
-    }
+    %% ===== 游览线路属性 =====
+    frId((编号))
+    frName((线路名称))
+    frPath((途经节点))
+    frScore((热度评分))
 
-    flow_heatmap {
-        int id PK
-        varchar scenic_name
-        varchar region_name FK
-        int heat
-    }
+    %% ===== 产业资源地图属性 =====
+    imId((编号))
+    imResources((资源总数))
+    imOpenRate((开放率))
+    imServiceRate((服务评分率))
 
-    flow_profile {
-        int id PK
-        varchar source_name
-        int value
-    }
+    %% ===== 产业资源状态属性 =====
+    isId((编号))
+    isName((资源名称))
+    isCategory((资源类型))
+    isStatus((运行状态))
+    isReserveRate((预约率))
 
-    flow_portrait_age {
-        int id PK
-        varchar name
-        int value
-    }
+    %% ===== 整改追踪属性 =====
+    rtId((编号))
+    rtTarget((整改对象))
+    rtIssue((问题类型))
+    rtStatus((整改状态))
+    rtOwner((责任单位))
+    rtDueDate((截止日期))
 
-    flow_portrait_preference {
-        int id PK
-        varchar name
-        int value
-    }
+    %% ===== 复盘指标属性 =====
+    rmId((编号))
+    rmPhase((处置阶段))
+    rmLabel((指标名称))
+    rmValue((指标值))
 
-    flow_portrait_stay {
-        int id PK
-        varchar name
-        int value
-    }
+    %% ===== 复盘摘要属性 =====
+    rsId((编号))
+    rsConclusion((处置结论))
 
-    flow_hotel {
-        int id PK
-        varchar area_name
-        varchar county_name
-        varchar region_name FK
-        varchar occupancy
-        varchar capacity
-    }
+    %% ===== 属性连线 =====
+    E_regions --- rId
+    E_regions --- rName
+    E_regions --- rSort
 
-    flow_route {
-        int id PK
-        varchar route_name
-        varchar region_name FK
-        varchar path
-        varchar score
-    }
+    E_warnings --- wId
+    E_warnings --- wTitle
+    E_warnings --- wLevel
+    E_warnings --- wType
+    E_warnings --- wStatus
+    E_warnings --- wTime
+    E_warnings --- wSource
+    E_warnings --- wTarget
 
-    industry_summary {
-        int id PK
-        varchar name
-        int value
-    }
+    E_logs --- lId
+    E_logs --- lTime
+    E_logs --- lAction
+    E_logs --- lOp
+    E_logs --- lNote
 
-    industry_map {
-        int id PK
-        varchar region_name FK
-        int resources
-        int open_rate
-        int service_rate
-    }
+    E_config --- cId
+    E_config --- cKey
+    E_config --- cVal
+    E_config --- cLabel
+    E_config --- cUnit
+    E_config --- cDesc
 
-    industry_status {
-        int id PK
-        varchar name
-        varchar region_name FK
-        varchar category
-        varchar status
-        varchar reserve_rate
-    }
+    E_opinion --- oId
+    E_opinion --- oScenic
+    E_opinion --- oScore
+    E_opinion --- oSent
+    E_opinion --- oContent
+    E_opinion --- oTime
 
-    industry_service {
-        int id PK
-        varchar name
-        int score
-    }
+    E_flow_hotel --- hId
+    E_flow_hotel --- hArea
+    E_flow_hotel --- hCounty
+    E_flow_hotel --- hOcc
+    E_flow_hotel --- hCap
 
-    opinion_summary {
-        int id PK
-        int total
-        int positive
-        int neutral
-        int negative
-        int complaints
-    }
+    E_dash_map --- dmId
+    E_dash_map --- dmHeat
+    E_dash_map --- dmResources
+    E_dash_map --- dmTourists
+    E_dash_map --- dmWarnings
 
-    opinion_trend {
-        int id PK
-        varchar time_label
-        int positive
-        int negative
-    }
+    E_flow_heat --- fhId
+    E_flow_heat --- fhScenic
+    E_flow_heat --- fhHeat
 
-    opinion_category {
-        int id PK
-        varchar name
-        int value
-    }
+    E_flow_trend --- ftId
+    E_flow_trend --- ftTimeSlot
+    E_flow_trend --- ftValue
 
-    opinion_wordcloud {
-        int id PK
-        varchar name
-        int value
-    }
+    E_flow_route --- frId
+    E_flow_route --- frName
+    E_flow_route --- frPath
+    E_flow_route --- frScore
 
-    opinion_comments {
-        varchar id PK
-        varchar region_name FK
-        varchar scenic
-        int score
-        varchar sentiment
-        datetime time
-        text content
-    }
+    E_ind_map --- imId
+    E_ind_map --- imResources
+    E_ind_map --- imOpenRate
+    E_ind_map --- imServiceRate
 
-    opinion_report {
-        int id PK
-        varchar highlight
-    }
+    E_ind_status --- isId
+    E_ind_status --- isName
+    E_ind_status --- isCategory
+    E_ind_status --- isStatus
+    E_ind_status --- isReserveRate
 
-    opinion_rectification {
-        int id PK
-        varchar target
-        varchar region_name FK
-        varchar issue
-        varchar status
-        varchar owner
-        date due_date
-    }
+    E_rectify --- rtId
+    E_rectify --- rtTarget
+    E_rectify --- rtIssue
+    E_rectify --- rtStatus
+    E_rectify --- rtOwner
+    E_rectify --- rtDueDate
 
-    regions ||--o{ dashboard_map : "region_name"
-    regions ||--o{ warnings : "region_name"
-    regions ||--o{ flow_trend : "region_name"
-    regions ||--o{ flow_heatmap : "region_name"
-    regions ||--o{ flow_hotel : "region_name"
-    regions ||--o{ flow_route : "region_name"
-    regions ||--o{ industry_map : "region_name"
-    regions ||--o{ industry_status : "region_name"
-    regions ||--o{ opinion_comments : "region_name"
-    regions ||--o{ opinion_rectification : "region_name"
-    warnings ||--o{ warning_handle_logs : "warning_id"
-    warnings ||--o{ warning_replay_metrics : "warning_id"
-    warnings ||--o{ warning_replay_summary : "warning_id"
+    E_replay_m --- rmId
+    E_replay_m --- rmPhase
+    E_replay_m --- rmLabel
+    E_replay_m --- rmValue
+
+    E_replay_s --- rsId
+    E_replay_s --- rsConclusion
+
+    %% ===== 实体-关系-实体（附基数）=====
+    E_regions ---|1| R1
+    R1 ---|N| E_dash_map
+
+    E_regions ---|1| R2
+    R2 ---|N| E_warnings
+
+    E_regions ---|1| R3
+    R3 ---|N| E_flow_heat
+
+    E_regions ---|1| R4
+    R4 ---|N| E_flow_hotel
+
+    E_regions ---|1| R5
+    R5 ---|N| E_flow_trend
+
+    E_regions ---|1| R6
+    R6 ---|N| E_flow_route
+
+    E_regions ---|1| R7
+    R7 ---|N| E_ind_map
+
+    E_regions ---|1| R8
+    R8 ---|N| E_ind_status
+
+    E_regions ---|1| R9
+    R9 ---|N| E_opinion
+
+    E_regions ---|1| R10
+    R10 ---|N| E_rectify
+
+    E_warnings ---|1| R11
+    R11 ---|N| E_logs
+
+    E_warnings ---|1| R12
+    R12 ---|N| E_replay_m
+
+    E_warnings ---|1| R13
+    R13 ---|1| E_replay_s
+
+    E_config ---|N| R14
+    R14 ---|N| E_warnings
 ```
 
 ---

@@ -1,0 +1,163 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Microsoft YaHei
+
+class ExpressServer {
+  -PORT: number
+  -HOST: string
+  +bootstrap()
+}
+
+class AppConfig {
+  +port: number
+  +host: String
+  +dataSource: String
+  +db: Object
+}
+
+class AuthMiddleware {
+  -JWT_SECRET: String
+  +authMiddleware(req, res, next)
+}
+
+class AuthRoutes {
+  -mockUsers: List
+  +POST_register(req, res)
+  +POST_login(req, res)
+  +GET_profile(req, res)
+  -findUser(username)
+  -createUser(username, pwd, role)
+  -signToken(user): String
+}
+
+class BusinessRoutes {
+  +asyncHandler(fn): Function
+}
+
+interface DataService {
+  +getRegions(): Promise
+  +getRanges(): Promise
+  +getDashboardOverview(params): Promise
+  +getDashboardMap(params): Promise
+  +getDashboardRealtime(params): Promise
+  +getDashboardRanks(params): Promise
+  +getDashboardKpi(params): Promise
+  +getDashboardWarnings(params): Promise
+  +getFlowSummary(): Promise
+  +getFlowTrend(params): Promise
+  +getFlowHeatmap(params): Promise
+  +getFlowProfile(): Promise
+  +getFlowPortrait(): Promise
+  +getFlowHotel(params): Promise
+  +getFlowRoute(params): Promise
+  +getIndustrySummary(): Promise
+  +getIndustryMap(params): Promise
+  +getIndustryStatus(params): Promise
+  +getIndustryService(params): Promise
+  +getIndustryCompare(params): Promise
+  +getOpinionSummary(params): Promise
+  +getOpinionTrend(): Promise
+  +getOpinionCategory(params): Promise
+  +getOpinionWordcloud(): Promise
+  +getOpinionComments(params): Promise
+  +getOpinionIssueRegions(params): Promise
+  +getOpinionReport(): Promise
+  +getOpinionRectification(params): Promise
+  +getWarningList(params): Promise
+  +getWarningSummary(params): Promise
+  +getWarningDetail(id): Promise
+  +handleWarning(id, payload): Promise
+  +getWarningReplay(id): Promise
+  +getWarningLogs(id): Promise
+  +getConfigThresholds(): Promise
+  +updateConfigThresholds(items): Promise
+  +updateRanges(items): Promise
+  +getConfigDictionary(): Promise
+  +updateConfigDictionary(payload): Promise
+  +refreshMockData(): Promise
+}
+
+class MockDataService {
+  -state: Object
+  -refreshOverview()
+  -refreshRuntimeData(): Object
+  -applyWarningStatus(id, status, note, operator): Object
+}
+
+class MysqlDataService {
+  -buildFilters(params, alias): Object
+}
+
+class QueryData {
+  +withRegionFilter(items, region, field): List
+  +summarizeWarnings(warnings): Object
+  +getRegionMap(state, region): List
+  +getDashboardRealtime(state, region): List
+  +getDashboardRanks(state, region): Object
+  +getFlowTrend(state, region): List
+  +getWarnings(state, params): List
+  +getHotScenic(state, region): List
+  +getHotels(state, region): List
+  +getRoutes(state, region): List
+  +getIndustryMap(state, region, type): List
+  +getIndustryStatus(state, region, type): List
+  +getIndustryService(state, region): List
+  +getIndustryCompare(state, region): List
+  +getOpinionSummary(state, region): Object
+  +getOpinionCategory(state, issue): List
+  +getOpinionComments(state, region, sentiment, issue): List
+  +getOpinionIssueRegions(state, issue): List
+  +getOpinionRectification(state, region, status): List
+  +getWarningDetail(state, id): Object
+  +recalculateWarnings(state)
+}
+
+class DBPool {
+  -pool: ConnectionPool
+  +getPool(): ConnectionPool
+  +query(sql, params): Promise
+  +testConnection(): Promise
+}
+
+class Respond {
+  +success(data, message): Object
+}
+
+class MockData {
+  +regions: List
+  +ranges: List
+  +dashboardOverview: List
+  +dashboardMap: List
+  +dashboardRanks: Object
+  +dashboardRealtimeTrend: Object
+  +warningList: List
+  +warningHandleLogs: Object
+  +warningReplay: Object
+  +configThresholds: List
+  +configDictionary: Object
+  +flowHeatmap: List
+  +flowHotel: List
+  +flowRoute: List
+  +flowTrend: Object
+  +industryResources: List
+  +industryStatus: List
+  +opinionComments: List
+  +opinionRectification: List
+}
+
+ExpressServer --> AppConfig
+ExpressServer --> AuthMiddleware
+ExpressServer --> AuthRoutes
+ExpressServer --> BusinessRoutes
+AuthRoutes --> AuthMiddleware
+AuthRoutes --> Respond
+BusinessRoutes --> DataService
+BusinessRoutes --> Respond
+DataService <|.. MockDataService
+DataService <|.. MysqlDataService
+MockDataService --> QueryData
+MockDataService --> MockData
+MysqlDataService --> DBPool
+MysqlDataService ..> MockData
+@enduml
