@@ -185,7 +185,7 @@ const ageOption = computed(() => ({
 
 const preferenceOption = computed(() => ({
   tooltip: { trigger: 'axis' },
-  grid: { left: 24, right: 20, top: 20, bottom: 20 },
+  grid: { left: 12, right: 20, top: 20, bottom: 20, containLabel: true },
   xAxis: { type: 'value', axisLabel: { color: '#7a8ea0' }, splitLine: { lineStyle: { color: '#eef2f6' } } },
   yAxis: { type: 'category', data: portrait.value.preference.map((item) => item.name), axisLabel: { color: '#7a8ea0' } },
   series: [{ type: 'bar', data: portrait.value.preference.map((item) => item.value), itemStyle: { color: '#3db87a', borderRadius: [0, 8, 8, 0] } }]
@@ -201,7 +201,7 @@ const stayOption = computed(() => ({
 const routeOption = computed(() => ({
   tooltip: { trigger: 'axis' },
   grid: { left: 24, right: 20, top: 20, bottom: 24 },
-  xAxis: { type: 'category', data: routes.value.map((item) => item.name), axisLabel: { color: '#7a8ea0', interval: 0, rotate: 10 } },
+  xAxis: { type: 'category', data: routes.value.map((item) => item.name), axisLabel: { color: '#7a8ea0', interval: 0 } },
   yAxis: { type: 'value', axisLabel: { color: '#7a8ea0' }, splitLine: { lineStyle: { color: '#eef2f6' } } },
   series: [
     {

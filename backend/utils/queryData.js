@@ -128,14 +128,17 @@ const getOpinionIssueRegions = (state, issue) => {
     return state.opinionIssueRegions[issue] || []
   }
 
-  return state.opinionCategory.map((item) => {
+  const aggregated = {}
+  state.opinionCategory.forEach((item) => {
     const regions = state.opinionIssueRegions[item.name] || []
-    return {
-      issue: item.name,
-      topRegion: regions[0]?.region || '--',
-      value: regions[0]?.value || 0
-    }
+    regions.forEach(({ region, value }) => {
+      aggregated[region] = (aggregated[region] || 0) + value
+    })
   })
+
+  return Object.entries(aggregated)
+    .map(([region, value]) => ({ region, value }))
+    .sort((a, b) => b.value - a.value)
 }
 
 const getOpinionRectification = (state, region, status) => {

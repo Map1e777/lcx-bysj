@@ -150,7 +150,7 @@ const trendOption = computed(() => ({
 
 const categoryOption = computed(() => ({
   tooltip: { trigger: 'axis' },
-  grid: { left: 24, right: 20, top: 20, bottom: 20 },
+  grid: { left: 12, right: 20, top: 20, bottom: 20, containLabel: true },
   xAxis: { type: 'value', axisLabel: { color: '#7a8ea0' }, splitLine: { lineStyle: { color: '#eef2f6' } } },
   yAxis: { type: 'category', data: category.value.map((item) => item.name), axisLabel: { color: '#7a8ea0' } },
   series: [{ type: 'bar', data: category.value.map((item) => item.value), itemStyle: { color: '#e8864a', borderRadius: [0, 8, 8, 0] } }]
@@ -158,8 +158,12 @@ const categoryOption = computed(() => ({
 
 const issueRegionOption = computed(() => ({
   tooltip: { trigger: 'axis' },
-  grid: { left: 24, right: 20, top: 20, bottom: 20 },
-  xAxis: { type: 'category', data: issueRegions.value.map((item) => item.region), axisLabel: { color: '#7a8ea0' } },
+  grid: { left: 12, right: 20, top: 20, bottom: 32, containLabel: true },
+  xAxis: {
+    type: 'category',
+    data: issueRegions.value.map((item) => item.region),
+    axisLabel: { color: '#7a8ea0', interval: 0, rotate: 30, fontSize: 11, margin: 12 }
+  },
   yAxis: { type: 'value', axisLabel: { color: '#7a8ea0' }, splitLine: { lineStyle: { color: '#eef2f6' } } },
   series: [{ type: 'bar', data: issueRegions.value.map((item) => item.value), itemStyle: { color: '#4a90d9', borderRadius: [8, 8, 0, 0] } }]
 }))
